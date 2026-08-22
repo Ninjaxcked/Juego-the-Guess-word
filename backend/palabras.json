@@ -1,0 +1,61 @@
+[
+  "perro", "pato", "leon", "tigre", "lobo", "zorro", "venado", "conejo", "raton", "ardilla",
+  "jirafa", "elefante", "caballo", "vaca", "cerdo", "oveja", "cabra", "pollo", "gallina", "pavo",
+  "aguila", "halcon", "buho", "loro", "pinguino", "rana", "sapo", "tiburon", "ballena", "delfin",
+  "pulpo", "medusa", "mariposa", "abeja", "hormiga", "arana", "mosca", "grillo", "camaron", "cangrejo",
+  "almeja", "calamar", "ostra", "foca", "morsa", "canguro", "koala", "panda", "mono", "gorila",
+  "jaguar", "puma", "lince", "chita", "hiena", "cebra", "camello", "llama", "alpaca", "burro",
+  "mula", "potro", "yegua", "toro", "buey", "cordero", "cabrito", "lechon",
+
+  "mesa", "silla", "cama", "sofa", "armario", "ropero", "espejo", "lampara", "cortina", "alfombra",
+  "cuadro", "reloj", "radio", "telefono", "celular", "tablet", "monitor", "teclado", "camara", "altavoz",
+  "cargador", "bateria", "enchufe", "bombilla", "nevera", "cocina", "horno", "batidora", "cafetera", "olla",
+  "sarten", "cuchara", "tenedor", "cuchillo", "plato", "vaso", "taza", "jarra", "botella", "lata",
+  "caja", "bolsa", "maleta", "mochila", "cartera", "monedero", "llavero", "paraguas", "sombrero", "gorra",
+  "bufanda", "guante", "cinturon", "zapato", "bota", "sandalia", "chancla", "camisa", "camiseta", "pantalon",
+  "falda", "vestido", "chaqueta", "abrigo", "sueter", "pijama", "bata", "ropa", "tela", "hilo",
+  "aguja", "tijera", "boton", "cordon", "cuerda", "cadena", "candado", "llave", "puerta", "ventana",
+  "techo", "piso", "pared", "pasillo", "escalera", "balcon", "jardin", "patio", "garaje", "sotano",
+  "desvan", "tejado", "chimenea", "fogata", "hoguera",
+
+  "arroz", "pasta", "pizza", "queso", "leche", "huevo", "carne", "pescado", "verdura", "fruta",
+  "manzana", "naranja", "platano", "fresa", "pera", "melon", "sandia", "pina", "mango", "limon",
+  "coco", "papaya", "kiwi", "durazno", "ciruela", "higo", "datil", "nuez", "almendra", "avellana",
+  "cacahuate", "lenteja", "garbanzo", "frijol", "avena", "trigo", "maiz", "cebada", "centeno", "harina",
+  "azucar", "pimienta", "canela", "vainilla", "caramelo", "galleta", "pastel", "torta", "helado", "yogur",
+  "aceite", "vinagre", "mostaza", "salsa", "sopa", "caldo", "guiso", "estofado", "asado", "frito",
+  "hervido", "tortilla", "empanada", "tamal", "burrito", "taco", "nachos", "enchilada", "ceviche", "sushi",
+
+  "arbol", "flor", "hoja", "rama", "raiz", "tronco", "semilla", "bosque", "selva", "monte",
+  "valle", "colina", "volcan", "cueva", "desierto", "oceano", "lago", "laguna", "cascada", "arroyo",
+  "pantano", "estanque", "nube", "lluvia", "tormenta", "rayo", "trueno", "viento", "huracan", "tornado",
+  "niebla", "rocio", "escarcha", "nieve", "hielo", "granizo", "arena", "piedra", "roca", "barro",
+  "lodo", "polvo", "tierra", "cielo", "luna", "planeta", "galaxia", "cometa", "meteoro", "eclipse",
+  "amanecer", "estrella",
+
+  "medico", "doctor", "enfermero", "dentista", "abogado", "maestro", "profesor", "alumno", "pintor", "escultor",
+  "musico", "cantante", "bailarin", "actor", "actriz", "director", "escritor", "poeta", "fotografo", "cocinero",
+  "panadero", "carnicero", "pescador", "granjero", "jardinero", "mecanico", "plomero", "albanil", "chofer", "piloto",
+  "marinero", "soldado", "policia", "bombero", "guardia", "vigilante", "juez", "fiscal", "notario", "contador",
+  "gerente", "jefe", "empleado", "obrero", "minero",
+
+  "azul", "verde", "negro", "blanco", "morado", "violeta", "rosado", "marron", "dorado", "plateado",
+  "celeste", "turquesa", "beige", "gris",
+
+  "feliz", "triste", "enojado", "asustado", "sorpresa", "calma", "amor", "odio", "alegria", "tristeza",
+  "furia", "panico", "ansiedad", "ternura", "orgullo", "envidia", "celos", "culpa",
+
+  "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece",
+  "catorce", "quince", "veinte", "treinta", "cuarenta", "sesenta", "setenta", "ochenta", "noventa", "ciento",
+
+  "escuela", "cuaderno", "lapiz", "borrador", "regla", "tijeras", "libro", "texto", "examen", "tarea",
+  "leccion", "materia", "ciencia", "historia", "geografia", "musica", "arte", "deporte", "recreo", "salon",
+  "pizarra", "marcador", "tiza",
+
+  "futbol", "tenis", "voleibol", "natacion", "ciclismo", "boxeo", "karate", "judo", "esgrima", "remo",
+  "golf", "rugby", "beisbol", "softbol", "hockey", "ajedrez", "damas", "domino",
+
+  "internet", "laptop", "mouse", "pantalla", "software", "hardware", "programa", "sistema", "archivo", "carpeta",
+  "usuario", "clave", "correo", "mensaje", "chat", "video", "imagen", "sonido", "cancion", "pelicula",
+  "serie", "drama", "comedia", "terror", "accion", "aventura", "fantasia", "misterio"
+]
