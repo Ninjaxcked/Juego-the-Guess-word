@@ -16,7 +16,7 @@ function obtenerPalabraSecreta() {
   }
 
   const palabra = candidatas[Math.floor(Math.random() * candidatas.length)].toLowerCase();
-  console.log(`Palabra secreta seleccionada: ${palabra}`);
+  //console.log(`Palabra secreta seleccionada: ${palabra}`);
   return palabra;
 }
 
