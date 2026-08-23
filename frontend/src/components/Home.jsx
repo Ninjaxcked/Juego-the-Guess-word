@@ -12,19 +12,13 @@ export default function PantallaInicio({ onIniciar }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Batalla de Palabras</h2>
-      <input
-        placeholder="Nombre jugador 1"
-        value={nombre1}
-        onChange={(e) => setNombre1(e.target.value)}
-      />
-      <input
-        placeholder="Nombre jugador 2"
-        value={nombre2}
-        onChange={(e) => setNombre2(e.target.value)}
-      />
-      <button type="submit">Iniciar partida</button>
-    </form>
+    <div className="app-card">
+      <h1>🔤 Batalla de Palabras</h1>
+      <form onSubmit={handleSubmit} className="form-group">
+        <input placeholder="Nombre jugador 1" value={nombre1} onChange={(e) => setNombre1(e.target.value)} />
+        <input placeholder="Nombre jugador 2" value={nombre2} onChange={(e) => setNombre2(e.target.value)} />
+        <button type="submit">Iniciar partida</button>
+      </form>
+    </div>
   );
 }

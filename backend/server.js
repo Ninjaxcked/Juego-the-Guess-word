@@ -8,7 +8,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Guardamos las partidas en memoria (mientras no uses base de datos)
 const partidas = {};
 let contadorId = 1;
 
@@ -31,7 +30,6 @@ app.post('/game/start', (req, res) => {
 
   const id = contadorId++;
 
-  // Orden de turnos: jugador1 siempre empieza, se alternan 6 veces (3 rondas c/u)
   const ordenTurnos = [jugador1, jugador2, jugador1, jugador2, jugador1, jugador2];
 
   partidas[id] = {
@@ -39,14 +37,15 @@ app.post('/game/start', (req, res) => {
     jugador1,
     jugador2,
     ordenTurnos,
-    turnoActual: 1, // va de 1 a 6
+    turnoActual: 1,
     palabraSecretaActual: palabraSecreta,
     intentosRondaActual: 0,
+    posicionesReveladasRonda: [],  
     inicioRondaTimestamp: Date.now(),
-    resultados: {
+    resultados: { 
       [jugador1]: { intentosPorRonda: [], tiempoTotalMs: 0 },
       [jugador2]: { intentosPorRonda: [], tiempoTotalMs: 0 },
-    },
+     },
     finalizada: false,
   };
 
@@ -92,7 +91,7 @@ app.post('/game/guess', async (req, res) => {
   const intentoNormalizado = intento.toLowerCase();
   const esCorrecto = intentoNormalizado === palabra;
 
-  // --- Caso: adivinó la palabra completa ---
+  // Caso: adivinó la palabra completa
   if (esCorrecto) {
     const tiempoRondaMs = Date.now() - partida.inicioRondaTimestamp;
 
@@ -121,9 +120,9 @@ app.post('/game/guess', async (req, res) => {
   });
 }
 
-    // Preparar siguiente ronda
     partida.turnoActual++;
     partida.intentosRondaActual = 0;
+    partida.posicionesReveladasRonda = [];
     partida.inicioRondaTimestamp = Date.now();
 
     const nuevaPalabra = obtenerPalabraSecreta();
@@ -138,27 +137,44 @@ app.post('/game/guess', async (req, res) => {
     });
   }
 
-  const posicionesCorrectas = [];
-  for (let i = 0; i < palabra.length; i++) {
-    if (intentoNormalizado[i] === palabra[i]) {
-      posicionesCorrectas.push(i);
+   // Caso: intento incorrecto, generar UNA pista de posición
+    const posicionesCorrectas = [];
+    for (let i = 0; i < palabra.length; i++) {
+      if (intentoNormalizado[i] === palabra[i]) {
+        posicionesCorrectas.push(i);
+      }
     }
-  }
 
-  let pista;
-  if (posicionesCorrectas.length > 0) {
-    const posicionElegida = posicionesCorrectas[Math.floor(Math.random() * posicionesCorrectas.length)];
-    pista = `El carácter de la ${posicionElegida + 1}° posición es correcto.`;
-  } else {
-    pista = 'Ningún carácter coincide en su posición.';
-  }
+    // Prioriza posiciones que aún no se han revelado en esta ronda
+    const posicionesNuevas = posicionesCorrectas.filter(
+      (p) => !partida.posicionesReveladasRonda.includes(p)
+    );
 
-  res.json({
-    correcto: false,
-    pista,
-    intentosRonda: partida.intentosRondaActual,
-    largoPalabra: palabra.length,
-  });
+    let posicionElegida = null;
+    if (posicionesNuevas.length > 0) {
+      posicionElegida = posicionesNuevas[Math.floor(Math.random() * posicionesNuevas.length)];
+    } else if (posicionesCorrectas.length > 0) {
+      posicionElegida = posicionesCorrectas[Math.floor(Math.random() * posicionesCorrectas.length)];
+    }
+
+    if (posicionElegida !== null) {
+      partida.posicionesReveladasRonda.push(posicionElegida);
+      return res.json({
+        correcto: false,
+        pista: `El carácter de la ${posicionElegida + 1}° posición es correcto.`,
+        posicion: posicionElegida + 1,
+        letra: intentoNormalizado[posicionElegida],
+        intentosRonda: partida.intentosRondaActual,
+        largoPalabra: palabra.length,
+      });
+    }
+
+    return res.json({
+      correcto: false,
+      pista: 'Ningún carácter coincide en su posición.',
+      intentosRonda: partida.intentosRondaActual,
+      largoPalabra: palabra.length,
+    });
 });
 
 function construirResumen(partida) {
@@ -170,10 +186,9 @@ function construirResumen(partida) {
   if (totalIntentos1 < totalIntentos2) ganador = jugador1;
   else if (totalIntentos2 < totalIntentos1) ganador = jugador2;
   else {
-    // Empate en intentos -> desempata por tiempo
     if (resultados[jugador1].tiempoTotalMs < resultados[jugador2].tiempoTotalMs) ganador = jugador1;
     else if (resultados[jugador2].tiempoTotalMs < resultados[jugador1].tiempoTotalMs) ganador = jugador2;
-    else ganador = null; // empate total
+    else ganador = null; 
   }
 
   return {

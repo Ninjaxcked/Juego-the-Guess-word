@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import PantallaInicio from './components/Home';
-import PantallaJuego from './components/Game';
 import PantallaResultado from './components/Resume';
 import PantallaHistorial from './components/History';
 import { iniciarPartida } from './api/gameApi';
+import Game from './components/Game';
 
 function App() {
   const [pantalla, setPantalla] = useState('inicio'); // inicio | juego | resultado | historial
@@ -26,29 +26,22 @@ function App() {
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: '0 auto', padding: 20 }}>
+    <>
       {pantalla === 'inicio' && <PantallaInicio onIniciar={handleIniciar} />}
-
+      
       {pantalla === 'juego' && (
-        <PantallaJuego
+        <Game
+          key={partidaActual.turnoActual}
           partida={partidaActual}
           onRondaCompletada={handleRondaCompletada}
           onJuegoTerminado={handleJuegoTerminado}
         />
       )}
-
       {pantalla === 'resultado' && (
-        <PantallaResultado
-          resumen={resumenFinal}
-          onVolverAJugar={() => setPantalla('inicio')}
-          onVerHistorial={() => setPantalla('historial')}
-        />
+        <PantallaResultado resumen={resumenFinal} onVolverAJugar={() => setPantalla('inicio')} onVerHistorial={() => setPantalla('historial')} />
       )}
-
-      {pantalla === 'historial' && (
-        <PantallaHistorial onVolver={() => setPantalla('inicio')} />
-      )}
-    </div>
+      {pantalla === 'historial' && <PantallaHistorial onVolver={() => setPantalla('inicio')} />}
+    </>
   );
 }
 
