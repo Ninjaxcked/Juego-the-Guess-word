@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { obtenerPalabraSecreta } = require('./wordService.js');
+const { inicializarDB, guardarPartidaEnHistorial, obtenerHistorial } = require('./db');
 
 const app = express();
 
@@ -11,7 +12,7 @@ app.use(express.json());
 const partidas = {};
 let contadorId = 1;
 
-app.post('/game/start', async (req, res) => {
+app.post('/game/start', (req, res) => {
   if (!req.body || typeof req.body !== 'object') {
     return res.status(400).json({ error: 'El body debe ser JSON válido con Content-Type: application/json' });
   }
@@ -26,8 +27,7 @@ app.post('/game/start', async (req, res) => {
   const jugador1 = invertido ? nombreJugador2 : nombreJugador1;
   const jugador2 = invertido ? nombreJugador1 : nombreJugador2;
 
-  const palabraSecreta = await obtenerPalabraSecreta();
-  console.log('DEBUG - palabra secreta:', palabraSecreta);
+  const palabraSecreta = obtenerPalabraSecreta();
 
   const id = contadorId++;
 
@@ -60,7 +60,7 @@ app.post('/game/start', async (req, res) => {
   });
 });
 
-app.post('/game/guess', (req, res) => {
+app.post('/game/guess', async (req, res) => {
   if (!req.body || typeof req.body !== 'object') {
     return res.status(400).json({ error: 'El body debe ser JSON válido con Content-Type: application/json' });
   }
@@ -102,35 +102,42 @@ app.post('/game/guess', (req, res) => {
     const eraUltimoTurno = partida.turnoActual === 6;
 
     if (eraUltimoTurno) {
-      partida.finalizada = true;
-      return res.json({
-        correcto: true,
-        mensaje: `¡Correcto! La palabra era "${palabra}".`,
-        intentosRonda: partida.intentosRondaActual,
-        juegoTerminado: true,
-        resumen: construirResumen(partida),
-      });
-    }
+  partida.finalizada = true;
+  const resumen = construirResumen(partida);
+
+  await guardarPartidaEnHistorial({
+    fecha: new Date().toISOString(),
+    jugador1: partida.jugador1,
+    jugador2: partida.jugador2,
+    resumen,
+  });
+
+  return res.json({
+    correcto: true,
+    mensaje: `¡Correcto! La palabra era "${palabra}".`,
+    intentosRonda: partida.intentosRondaActual,
+    juegoTerminado: true,
+    resumen,
+  });
+}
 
     // Preparar siguiente ronda
     partida.turnoActual++;
     partida.intentosRondaActual = 0;
     partida.inicioRondaTimestamp = Date.now();
 
-    return obtenerPalabraSecreta().then((nuevaPalabra) => {
-      partida.palabraSecretaActual = nuevaPalabra;
-      res.json({
-        correcto: true,
-        mensaje: `¡Correcto! La palabra era "${palabra}".`,
-        juegoTerminado: false,
-        turnoActual: partida.turnoActual,
-        jugadorQueAdivinaAhora: partida.ordenTurnos[partida.turnoActual - 1],
-        largoPalabra: nuevaPalabra.length,
-      });
+    const nuevaPalabra = obtenerPalabraSecreta();
+    partida.palabraSecretaActual = nuevaPalabra;
+    return res.json({
+      correcto: true,
+      mensaje: `¡Correcto! La palabra era "${palabra}".`,
+      juegoTerminado: false,
+      turnoActual: partida.turnoActual,
+      jugadorQueAdivinaAhora: partida.ordenTurnos[partida.turnoActual - 1],
+      largoPalabra: nuevaPalabra.length,
     });
   }
 
-  // --- Caso: intento incorrecto, generar UNA pista de posición ---
   const posicionesCorrectas = [];
   for (let i = 0; i < palabra.length; i++) {
     if (intentoNormalizado[i] === palabra[i]) {
@@ -185,6 +192,13 @@ function construirResumen(partida) {
   };
 }
 
-app.listen(3000, () => {
-  console.log('Servidor corriendo en http://localhost:3000');
+app.get('/game/history', async (req, res) => {
+  const historial = await obtenerHistorial();
+  res.json(historial);
+});
+
+inicializarDB().then(() => {
+  app.listen(3000, () => {
+    console.log('Servidor corriendo en http://localhost:3000');
+  });
 });
